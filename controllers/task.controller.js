@@ -1,4 +1,4 @@
-import { getAllTasks } from "../services/task.service.js";
+import { getAllTasks, getTaskById } from "../services/task.service.js";
 
 export const getTasks = (req, res) => {
   const tasks = getAllTasks();
@@ -6,3 +6,23 @@ export const getTasks = (req, res) => {
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(tasks));
 };
+
+export function getTask(req, res) {
+  const task = getTaskById(req.params.id);
+
+  if (!task) {
+    res.statusCode = 404;
+
+    return res.end(
+      JSON.stringify({
+        message: "Task not found",
+      }),
+    );
+  }
+
+  res.statusCode = 200;
+
+  res.setHeader("Content-Type", "application/json");
+
+  res.end(JSON.stringify(task));
+}

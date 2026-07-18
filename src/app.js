@@ -16,10 +16,39 @@ function createApp() {
   app.listen = (port) => {
     const server = http.createServer((req, res) => {
       const route = routes.find((route) => {
-        return route.method === req.method && route.path === req.url;
+        if (route.method !== req.method) {
+          return false;
+        }
+
+        const routeParts = route.path.split("/");
+
+        const requestParts = req.url.split("/");
+
+        if (routeParts.length !== requestParts.length) {
+          return false;
+        }
+
+        return routeParts.every((part, index) => {
+          return part.startsWith(":") || part === requestParts[index];
+        });
       });
 
       if (route) {
+        req.params = {};
+
+        const routeParts = route.path.split("/");
+
+        const requestParts = req.url.split("/");
+
+        routeParts.forEach((part, index) => {
+          if (part.startsWith(":")) {
+            const key = part.substring(1);
+
+            req.params[key] = requestParts[index];
+          }
+        });
+
+        // route.handler(req, res);
         return route.handler(req, res);
       }
 
