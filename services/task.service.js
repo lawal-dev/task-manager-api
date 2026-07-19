@@ -31,3 +31,15 @@ export function updateTask(id, data) {
 
   return task;
 }
+
+export function deleteTask(id) {
+  const index = tasks.findIndex((task) => task.id === Number(id));
+
+  if (index === -1) {
+    return null;
+  }
+
+  const deletedTask = tasks.splice(index, 1);
+
+  return deletedTask[0];
+}

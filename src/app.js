@@ -29,6 +29,13 @@ function createApp() {
     });
   };
 
+  app.delete = (path, handler) => {
+  routes.push({
+    method: "DELETE",
+    path,
+    handler,
+  });
+};
   
 
   app.listen = (port) => {

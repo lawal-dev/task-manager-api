@@ -1,5 +1,6 @@
 import {
   createTask,
+  deleteTask,
   getAllTasks,
   getTaskById,
   updateTask,
@@ -58,4 +59,29 @@ export const updateTaskController = (req, res) => {
   res.statusCode = 200;
   res.setHeader("Content-Type", "application/json");
   res.end(JSON.stringify(task));
+};
+
+export const deleteTaskController = (req, res) => {
+  const task = deleteTask(req.params.id);
+
+  if (!task) {
+    res.statusCode = 404;
+    res.setHeader("Content-Type", "application/json");
+
+    return res.end(
+      JSON.stringify({
+        message: "Task not found",
+      }),
+    );
+  }
+
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "application/json");
+
+  res.end(
+    JSON.stringify({
+      message: "Task deleted successfully",
+      task,
+    }),
+  );
 };

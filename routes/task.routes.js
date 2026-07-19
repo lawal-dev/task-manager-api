@@ -1,5 +1,6 @@
 import {
   createTaskController,
+  deleteTaskController,
   getTask,
   getTasks,
   updateTaskController,
@@ -13,4 +14,6 @@ export const resgisterTaskRoutes = (app) => {
   app.post("/tasks", createTaskController);
 
   app.put("/tasks/:id", updateTaskController);
+
+  app.delete("/tasks/:id", deleteTaskController);
 };
