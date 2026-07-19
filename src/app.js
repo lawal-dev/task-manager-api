@@ -21,6 +21,16 @@ function createApp() {
     });
   };
 
+  app.put = (path, handler) => {
+    routes.push({
+      method: "PUT",
+      path,
+      handler,
+    });
+  };
+
+  
+
   app.listen = (port) => {
     const server = http.createServer((req, res) => {
       let body = "";

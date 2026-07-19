@@ -19,3 +19,15 @@ export function createTask(data) {
 
   return newTask;
 }
+export function updateTask(id, data) {
+  const task = tasks.find((task) => task.id === Number(id));
+
+  if (!task) {
+    return null;
+  }
+
+  task.title = data.title ?? task.title;
+  task.completed = data.completed ?? task.completed;
+
+  return task;
+}

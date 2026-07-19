@@ -2,6 +2,7 @@ import {
   createTaskController,
   getTask,
   getTasks,
+  updateTaskController,
 } from "../controllers/task.controller.js";
 
 export const resgisterTaskRoutes = (app) => {
@@ -10,4 +11,6 @@ export const resgisterTaskRoutes = (app) => {
   app.get("/tasks/:id", getTask);
 
   app.post("/tasks", createTaskController);
+
+  app.put("/tasks/:id", updateTaskController);
 };
